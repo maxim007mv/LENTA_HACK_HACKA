@@ -1,0 +1,11 @@
+$ErrorActionPreference = 'Stop'
+Set-Location -LiteralPath 'c:\Users\Maxim\Desktop\Институт\HACK'
+$env:YOLO_DEVICE = 'cuda:0'
+$env:PADDLE_DEVICE = 'cpu'
+$env:PADDLE_OCR_USE_ANGLE_CLS = '0'
+$env:PADDLE_OCR_DET_MODEL_NAME = 'PP-OCRv4_mobile_det'
+$env:PADDLE_OCR_REC_MODEL_NAME = 'eslav_PP-OCRv5_mobile_rec'
+$env:PADDLE_OCR_DET_LIMIT_SIDE_LEN = '960'
+$env:PYTHONIOENCODING = 'utf-8'
+$env:PYTHONUNBUFFERED = '1'
+python -u ml_service.py serve --host 127.0.0.1 --port 8001
