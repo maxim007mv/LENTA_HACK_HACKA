@@ -1,0 +1,63 @@
+{
+  "rows": 57,
+  "wechat_qr_success_count": 0,
+  "wechat_qr_success_rate": 0.0,
+  "metrics": {
+    "price_card_exact": {
+      "correct": 3,
+      "total": 57,
+      "accuracy_all_rows": 0.053,
+      "predicted_non_empty": 32,
+      "gt_non_empty": 57,
+      "accuracy_on_gt_non_empty": 0.053
+    },
+    "price_card_integer": {
+      "correct": 5,
+      "total": 57,
+      "accuracy_all_rows": 0.088,
+      "predicted_non_empty": 32,
+      "gt_non_empty": 54,
+      "accuracy_on_gt_non_empty": 0.056
+    },
+    "price_default_exact": {
+      "correct": 0,
+      "total": 57,
+      "accuracy_all_rows": 0.0,
+      "predicted_non_empty": 20,
+      "gt_non_empty": 57,
+      "accuracy_on_gt_non_empty": 0.0
+    },
+    "price_default_integer": {
+      "correct": 1,
+      "total": 57,
+      "accuracy_all_rows": 0.018,
+      "predicted_non_empty": 20,
+      "gt_non_empty": 56,
+      "accuracy_on_gt_non_empty": 0.0
+    },
+    "discount_exact": {
+      "correct": 9,
+      "total": 57,
+      "accuracy_all_rows": 0.158,
+      "predicted_non_empty": 10,
+      "gt_non_empty": 54,
+      "accuracy_on_gt_non_empty": 0.167
+    },
+    "color_exact": {
+      "correct": 51,
+      "total": 57,
+      "accuracy_all_rows": 0.895,
+      "predicted_non_empty": 57,
+      "gt_non_empty": 57,
+      "accuracy_on_gt_non_empty": 0.895
+    },
+    "qr_decode_exact": {
+      "correct": 1,
+      "total": 57,
+      "accuracy_all_rows": 0.018,
+      "predicted_non_empty": 0,
+      "gt_non_empty": 56,
+      "accuracy_on_gt_non_empty": 0.0
+    }
+  }
+}

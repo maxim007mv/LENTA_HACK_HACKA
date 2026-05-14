@@ -1,0 +1,101 @@
+syntax = "proto3";
+
+package shelfvision.ingest.v1;
+
+option go_package = "github.com/example/shelfvision/proto/ingest/v1;ingestv1";
+
+service IngestionService {
+  rpc SubmitPriceTagEvent(SubmitPriceTagEventRequest) returns (SubmitPriceTagEventResponse);
+  rpc SubmitBatchPriceTagEvents(SubmitBatchPriceTagEventsRequest) returns (SubmitBatchPriceTagEventsResponse);
+}
+
+message SubmitPriceTagEventRequest {
+  PriceTagEvent event = 1;
+}
+
+message SubmitPriceTagEventResponse {
+  string status = 1;
+  string event_id = 2;
+  string accepted_at = 3;
+}
+
+message SubmitBatchPriceTagEventsRequest {
+  repeated PriceTagEvent events = 1;
+}
+
+message SubmitBatchPriceTagEventsResponse {
+  repeated BatchAck results = 1;
+}
+
+message BatchAck {
+  string event_id = 1;
+  string status = 2;
+  string error = 3;
+}
+
+message PriceTagEvent {
+  string schema_version = 1;
+  string model_version = 2;
+  string pipeline_version = 3;
+  string event_id = 4;
+  string capture_id = 5;
+  string mission_id = 6;
+  string robot_id = 7;
+  string store_id = 8;
+  string zone_code = 9;
+  string video_filename = 10;
+  string frame_timestamp_ms = 11;
+  string captured_at_utc = 12;
+
+  BoundingBox bbox = 13;
+  OcrPayload ocr = 14;
+  QrPayload qr = 15;
+  BarcodePayload barcode = 16;
+
+  string tag_color = 17;
+  float event_confidence = 18;
+  string crop_object_uri = 19;
+  string frame_object_uri = 20;
+}
+
+message BoundingBox {
+  int32 x_min = 1;
+  int32 y_min = 2;
+  int32 x_max = 3;
+  int32 y_max = 4;
+}
+
+message OcrPayload {
+  string product_name = 1;
+  string price_default = 2;
+  string price_card = 3;
+  string price_discount = 4;
+  string discount_amount = 5;
+  string id_sku = 6;
+  string print_datetime = 7;
+  string additional_info = 8;
+  string special_symbols = 9;
+  string raw_text = 10;
+}
+
+message BarcodePayload {
+  string value = 1;
+  string format = 2;
+  float confidence = 3;
+}
+
+message QrPayload {
+  string raw_value = 1;
+  string barcode = 2;
+  string price1 = 3;
+  string price2 = 4;
+  string price3 = 5;
+  string price4 = 6;
+  string wholesale_level_1_count = 7;
+  string wholesale_level_1_price = 8;
+  string wholesale_level_2_count = 9;
+  string wholesale_level_2_price = 10;
+  string action_price = 11;
+  string action_code = 12;
+}
+
